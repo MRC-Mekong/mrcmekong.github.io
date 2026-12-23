@@ -347,7 +347,7 @@
 
   function showMap(day) {
     if (MAP_DAYS.indexOf(day) < 0) return;
-    const src = `assets/floorplans/day${day}.webp?v=2`;
+    const src = `assets/floorplans/day${day}.webp?v=3`;
     const alt = `Level 1 floor plan for Day ${day}, with each room's sessions`;
     if (venueFloorplanImg && venueFloorplanImg.getAttribute('src') !== src) {
       venueFloorplanImg.src = src;
@@ -414,14 +414,19 @@
   const mapLightbox = document.getElementById('mapLightbox');
   const mapLightboxClose = document.getElementById('mapLightboxClose');
   if (mapZoomBtn && mapLightbox) {
-    mapZoomBtn.addEventListener('click', () => {
+    const openLightbox = () => {
       mapLightbox.hidden = false;
       document.body.style.overflow = 'hidden';
-    });
+    };
     const closeLightbox = () => {
       mapLightbox.hidden = true;
       document.body.style.overflow = '';
     };
+    mapZoomBtn.addEventListener('click', openLightbox);
+    if (venueFloorplanImg) venueFloorplanImg.addEventListener('click', openLightbox);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !mapLightbox.hidden) closeLightbox();
+    });
     if (mapLightboxClose) mapLightboxClose.addEventListener('click', closeLightbox);
     mapLightbox.addEventListener('click', e => {
       if (e.target === mapLightbox) closeLightbox();

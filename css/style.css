@@ -493,10 +493,10 @@ em{font-style:normal;font-weight:800;color:var(--gold-500);}
 .fp-wrap{position:relative;width:100%;background:var(--white);border-radius:14px;overflow:hidden;}
 
 .floorplan-embed{position:relative;width:100%;}
-.floorplan-embed img{display:block;width:100%;height:auto;}
+.floorplan-embed img{display:block;width:100%;height:auto;cursor:zoom-in;}
 
 .map-zoom-btn{
-  display:none;position:absolute;right:12px;bottom:12px;z-index:10;
+  display:flex;position:absolute;right:12px;bottom:12px;z-index:10;
   width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;
   background:var(--navy-950);color:var(--white);
   align-items:center;justify-content:center;
@@ -795,7 +795,6 @@ em{font-style:normal;font-weight:800;color:var(--gold-500);}
   .footer-grid{grid-template-columns:1fr 1fr;}
   .venue-panel{padding:26px;}
   .venue-stage{padding:16px;}
-  .map-zoom-btn{display:flex;}
   .flag-row:not(.flag-row--wrap){flex-wrap:nowrap;gap:8px;}
   .flag-row:not(.flag-row--wrap) .flag-chip{width:72px;flex:0 1 72px;}
   .flag-row--wrap{max-width:248px;gap:16px;margin-bottom:16px;}
