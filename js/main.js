@@ -347,7 +347,7 @@
 
   function showMap(day) {
     if (MAP_DAYS.indexOf(day) < 0) return;
-    const src = `assets/floorplans/day${day}.webp`;
+    const src = `assets/floorplans/day${day}.webp?v=2`;
     const alt = `Level 1 floor plan for Day ${day}, with each room's sessions`;
     if (venueFloorplanImg && venueFloorplanImg.getAttribute('src') !== src) {
       venueFloorplanImg.src = src;
