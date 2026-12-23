@@ -214,13 +214,7 @@
   }, { threshold: 0.5 });
   stats.forEach(el => statsObserver.observe(el));
 
-  /* ---------- Venue Map: interactive floor plans + programme by room ---------- */
-  // Three views per day: full floor plan plus two zoomed close-ups
-  const MAP_VIEWS = {
-    full:  { suffix: '',       label: 'floor plan',                    w: 1832, h: 1920 },
-    halls: { suffix: '-halls', label: 'Plenary Halls & Exhibition',    w: 1488, h: 1600 },
-    rooms: { suffix: '-rooms', label: 'Meeting Rooms & Services',      w: 1324, h: 1716 }
-  };
+  /* ---------- Venue Map: floor plan image + programme by room ---------- */
   const MAP_DAYS = [1, 2];
 
   // Programme by room, from the 5th MRC International Conference agenda (draft, 19 Oct 2026)
@@ -316,21 +310,18 @@
   };
 
   const venueTabs = document.querySelectorAll('.venue-tab');
-  const venueViews = document.querySelectorAll('.venue-view');
   const venueLive = document.getElementById('venueLive');
   const venueSoon = document.getElementById('venueSoon');
   const venueDayHeading = document.getElementById('venueDayHeading');
   const venueRoomList = document.getElementById('venueRoomList');
-  const venueFloorplanEmbed = document.getElementById('venueFloorplanEmbed');
-  const venueFloorplanFrame = document.getElementById('venueFloorplanFrame');
-  const mapLightboxFrame = document.getElementById('mapLightboxFrame');
+  const venueFloorplanImg = document.getElementById('venueFloorplanImg');
+  const mapLightboxImg = document.getElementById('mapLightboxImg');
   const downloadMapBtn = document.getElementById('downloadMapBtn');
   const MAP_PDFS = {
     1: { href: 'assets/venue-map-day1.pdf', filename: '5th-MRC-Summit-Venue-Map-Day-1.pdf' },
     2: { href: 'assets/venue-map-day2.pdf', filename: '5th-MRC-Summit-Venue-Map-Day-2.pdf' }
   };
   let currentVenueDay = 1;
-  let currentVenueView = 'full';
 
   function sessionsHtml(rows) {
     if (!rows || !rows.length) return '<p class="fp-empty">No sessions scheduled.</p>';
@@ -354,43 +345,23 @@
       </div>`).join('');
   }
 
-  function showMap(day, view) {
+  function showMap(day) {
     if (MAP_DAYS.indexOf(day) < 0) return;
-    const v = MAP_VIEWS[view];
-    const src = `assets/floorplans/day${day}${v.suffix}.html`;
-    const title = `Day ${day} ${v.label}`;
-    if (venueFloorplanEmbed) {
-      venueFloorplanEmbed.setAttribute('data-native-w', v.w);
-      venueFloorplanEmbed.setAttribute('data-native-h', v.h);
+    const src = `assets/floorplans/day${day}.webp`;
+    const alt = `Level 1 floor plan for Day ${day}, with each room's sessions`;
+    if (venueFloorplanImg && venueFloorplanImg.getAttribute('src') !== src) {
+      venueFloorplanImg.src = src;
+      venueFloorplanImg.alt = alt;
     }
-    if (venueFloorplanFrame && venueFloorplanFrame.getAttribute('src') !== src) {
-      venueFloorplanFrame.src = src;
-      venueFloorplanFrame.title = title;
+    if (mapLightboxImg && mapLightboxImg.getAttribute('src') !== src) {
+      mapLightboxImg.src = src;
+      mapLightboxImg.alt = alt + ', zoomed in';
     }
-    if (mapLightboxFrame) {
-      mapLightboxFrame.style.width = v.w + 'px';
-      mapLightboxFrame.style.height = v.h + 'px';
-      if (mapLightboxFrame.getAttribute('src') !== src) {
-        mapLightboxFrame.src = src;
-        mapLightboxFrame.title = title + ', zoomed in';
-      }
-    }
-    if (venueFloorplanEmbed) scaleFloorplanEmbed(venueFloorplanEmbed);
-  }
-
-  function setVenueView(view) {
-    currentVenueView = view;
-    venueViews.forEach(b => {
-      const on = b.getAttribute('data-view') === view;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    showMap(currentVenueDay, view);
   }
 
   function setVenueDay(day) {
     currentVenueDay = day;
-    showMap(day, currentVenueView);
+    showMap(day);
     if (VENUE_DAYS[day]) {
       if (venueLive) venueLive.hidden = false;
       if (venueSoon) venueSoon.hidden = true;
@@ -426,7 +397,6 @@
       setVenueDay(parseInt(tab.getAttribute('data-day'), 10));
     });
   });
-  venueViews.forEach(b => b.addEventListener('click', () => setVenueView(b.getAttribute('data-view'))));
 
   setVenueDay(1);
 
@@ -438,30 +408,6 @@
       if (!isActive) circle.classList.add('is-active');
     });
   });
-
-  /* ---------- Responsive floor plan embeds: scale fixed-size iframes to fit their container ---------- */
-  const floorplanEmbeds = Array.from(document.querySelectorAll('.floorplan-embed'));
-  function scaleFloorplanEmbed(embed) {
-    const iframe = embed.querySelector('iframe');
-    if (!iframe) return;
-    const nativeW = parseFloat(embed.getAttribute('data-native-w'), 10);
-    const nativeH = parseFloat(embed.getAttribute('data-native-h'), 10);
-    const containerW = embed.getBoundingClientRect().width;
-    if (!nativeW || !nativeH || !containerW) return;
-    const scale = containerW / nativeW;
-    iframe.style.width = nativeW + 'px';
-    iframe.style.height = nativeH + 'px';
-    iframe.style.transform = `scale(${scale})`;
-    embed.style.height = (nativeH * scale) + 'px';
-  }
-  function scaleAllFloorplanEmbeds() {
-    floorplanEmbeds.forEach(scaleFloorplanEmbed);
-  }
-  if (floorplanEmbeds.length) {
-    scaleAllFloorplanEmbeds();
-    window.addEventListener('resize', scaleAllFloorplanEmbeds);
-    venueTabs.forEach(tab => tab.addEventListener('click', () => setTimeout(scaleAllFloorplanEmbeds, 0)));
-  }
 
   /* ---------- Venue map zoom lightbox ---------- */
   const mapZoomBtn = document.getElementById('mapZoomBtn');
