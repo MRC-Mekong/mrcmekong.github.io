@@ -217,76 +217,117 @@
   /* ---------- Venue Map: floor plan image + programme by room ---------- */
   const MAP_DAYS = [1, 2];
 
-  // Programme by room, from the 5th MRC International Conference agenda (draft, 19 Oct 2026)
+  // Programme by room, from the 5th MRC International Conference agenda (updated 23 Dec 2026)
   const VENUE_DAYS = {
     1: [
-      { room: 'Plenary Hall 1 & 2 · Plenary Session', rows: [
+      { room: 'Plenary Hall · Plenary Session', rows: [
         { t: '08:00', s: 'Registration' },
-        { t: '09:00', s: 'Welcome Session', p: [
-          'Setting the scene cultural performance',
+        { t: '09:00', s: 'Welcome Session: Setting the scene cultural performance', p: [
+          'Performance from the winner of the Mekong Song Competition'
+        ] },
+        { t: '09:10', s: 'Welcome and opening remarks', p: [
           'Welcome remarks: Ms. Busadee Santipitaks, Chief Executive Officer, Mekong River Commission Secretariat',
           'Welcome remarks: Mr. Chadchart Sittipunt, Governor of Bangkok',
           'Opening remarks: Chairperson of the Thai National Mekong Committee, Member of the MRC Council for Thailand'
         ] },
-        { t: '09:35', s: 'Conference Objective and Structure' },
-        { t: '09:40', s: 'Opening Sessions: Mekong Developments, Challenges, and Opportunities', p: [
-          'Keynote 1: From the UN Water Action Agenda to Mekong Action – Ms. Retno Marsudi, UN Special Envoy on Water',
-          'Keynote 2: Science to Solutions: Advancing Basin Management Through Data, Models, and Policy – Professor Kaveh Madani, United Nations University',
-          'Keynote 3: Youth’s Perspectives on Climate, Health, and River Resilience – Moroti Adegboyega, Winner of the Stockholm Junior Water Prize 2026',
-          'Keynote 4: Growing Together and Stronger for People, Partnership and Prosperity in the Mekong River Basin – Ms. Busadee Santipitaks, CEO, MRCS'
+        { t: '09:35', s: 'Conference Objective and Structure', p: [
+          'Master of the Ceremonies'
         ] },
-        { t: '10:50', s: 'Summary of keynotes' },
-        { t: '13:30', s: 'MRC Beyond 2030: What Will a Self-Financing MRC Look Like?', p: [
-          'Panel: MRC Joint Committee Members for Cambodia, Lao PDR, Thailand and Viet Nam; CEO, MRCS; Regional Head of Project, Germany',
-          'Moderator: Dr. Susanne Schmeier'
+        { t: '09:40', s: 'Opening Sessions: Mekong Developments, Challenges, and Opportunities', p: [
+          'Facilitator: Master of the Ceremonies',
+          'Keynote 1: From the UN Water Action Agenda to Mekong Action: Scaling Cross-Border Projects that Protect People and Prosperity – Ms. Retno Marsudi, UN Special Envoy on Water',
+          'Keynote 2: Science to Solutions: Advancing Basin Management Through Data, Models, and Policy – Professor Kaveh Madani, United Nations University, 2026 Stockholm Water Prize Laureate',
+          'Keynote 3: Water Cooperation in a Changing World: River Basin Organisations and Shared Benefits – Dr. Claudia Sadoff, International Water Policy Advisor',
+          'Keynote 4: Youth’s Perspectives on Climate, Health, and River Resilience – Mr. Moroti Adegboyega, Winner of the Stockholm Junior Water Prize 2026',
+          'Keynote 5: Growing Together and Stronger for People, Partnership and Prosperity in the Mekong River Basin – Ms. Busadee Santipitaks, CEO, MRCS'
+        ] },
+        { t: '10:50', s: 'Summary of keynotes', p: [
+          'Master of the Ceremonies'
+        ] },
+        { t: '13:00', s: 'MRC Beyond 2030: What Will a Self-Financing MRC Look Like?', p: [
+          'Panel: Mrs. Nguyen Thi Thu Linh, Member of the MRC Joint Committee for Viet Nam, Chairperson of the Joint Committee for 2027',
+          'Panel: H.E. Mr. So Sophort, Member of the MRC Joint Committee for Cambodia',
+          'Panel: Mr. Phonepaseuth Phoulipanh, Member of the MRC Joint Committee for Lao PDR',
+          'Panel: Mr. Chayan Muangsong, Member of the MRC Joint Committee for Thailand',
+          'Panel: Ms. Busadee Santipitaks, CEO, MRCS',
+          'Moderator: Mr. Benjamin Hodick, Regional Head of Project, Germany'
+        ] },
+        { t: '14:00', s: '1A: Inclusive Cooperation and Engagement on Water Infrastructure Development', p: [
+          'Facilitator: Mr. Sophearin Chea'
+        ] },
+        { t: '15:40', s: '2A: Mekong Games: Solving Development Challenges Through AI', p: [
+          'Facilitator: Mr. Matthew Phillips, United Kingdom'
         ] }
       ] },
-      { room: 'Plenary Hall 1', rows: [
-        { t: '14:10', s: '1A: Community Knowledge and Action for Climate and Livelihood Resilience' },
-        { t: '15:30', s: '2A: Mekong Game Lab: Solving Development Challenges Through Games' }
-      ] },
-      { room: 'Plenary Hall 2', rows: [
-        { t: '14:10', s: '1B: Inclusive Cooperation and Engagement on Water Infrastructure Development' },
-        { t: '15:30', s: '2B: In Conversation – The Water Leaders’ Table' }
-      ] },
       { room: 'Meeting Room 1', rows: [
-        { t: '14:10', s: '1C: Empowering Communities through Citizen Science' },
-        { t: '15:30', s: '2C: Monitoring the Mekong Together: From Data to Action' }
+        { t: '14:00', s: '1B: Community Knowledge and Action for Climate and Livelihood Resilience', p: [
+          'Facilitator: ONWR / Academia'
+        ] },
+        { t: '15:40', s: '2B: In Conversation – The Water Leaders’ Table', p: [
+          'Facilitator: Mr. Benjamin Hodick, Germany'
+        ] }
       ] },
       { room: 'Meeting Room 2', rows: [
-        { t: '14:10', s: '1D: Enhancing Data, Monitoring, and Modelling Capabilities for Decision Support' },
-        { t: '15:30', s: '2D: Advancing Water Flow and Hydropower Coordination for Sustainable Energy Cooperation' }
+        { t: '14:00', s: '1C: Empowering Communities through Citizen Science', p: [
+          'Facilitator: Stockholm Environment Institute (SEI)'
+        ] },
+        { t: '15:40', s: '2C: Monitoring the Mekong Together: From Data to Action', p: [
+          'Facilitator: Ms. Hoa Nguyen Ngoc'
+        ] }
+      ] },
+      { room: 'Meeting Room 3', rows: [
+        { t: '14:00', s: '1D: Enhancing Data, Monitoring, and Modelling Capabilities for Decision Support', p: [
+          'Facilitator: Dr. Michelle Hilleary, United States Army Corps of Engineers (USACE)'
+        ] },
+        { t: '15:40', s: '2D: Advancing Water Flow and Hydropower Coordination for Sustainable Energy Cooperation', p: [
+          'Facilitator: Mr. John Dore, Australia / DFAT'
+        ] }
       ] },
       { room: 'Exhibition Hall', rows: [
         { t: '11:00', s: 'Visit to Conference Exhibition', p: [
-          'Brief tour for the Minister, Governor and Joint Committee Members, led by Ms. Busadee Santipitaks, CEO, MRCS'
+          'Brief tour for Ministers, Governor, Joint Committee Members and Ambassadors, led by Ms. Busadee Santipitaks, CEO, MRCS'
         ] }
       ] },
-      { room: 'Plenary Hall 3 · Lunch and Dinner', rows: [
+      { room: 'Lunch & Dinner', rows: [
         { t: '', s: 'Lunch Break' }
       ] }
     ],
     2: [
-      { room: 'Plenary Hall 1', rows: [
-        { t: '09:00', s: 'Summary of Day One and Opening of Day Two, and Setting the Scene for Day Two' },
-        { t: '09:30', s: '3A: Smart Agriculture, Aquaculture, and Water Quality' },
+      { room: 'Plenary Hall', rows: [
+        { t: '09:00', s: 'Summary of Day One and Opening of Day Two, and Setting the Scene for Day Two', p: [
+          'Facilitator: Mr. Santi Baran, Chief Strategy and Partnership Officer, MRCS'
+        ] },
+        { t: '09:30', s: '3A: Smart Agriculture, Aquaculture, and Water Quality', p: [
+          'Facilitator: Mr. Louis Mulvaney, United Kingdom'
+        ] },
         { t: '11:00', s: 'Plenary Session: Reflections on the International Conference and Ways Forward', p: [
           'Facilitator: Dr. Susanne Schmeier',
-          'Speakers: DPs, Youth (Mekong River Basin), Community and Partner Organization Representatives'
+          'Speakers: Development Partners, Youth (riverpreneur, Mekong River Basin) and Community Representatives, ASEAN Secretariat, Joint Committee Chair'
         ] },
         { t: '12:00', s: 'Conference Key Messages and Closing Session', p: [
-          'Key messages to the Ministerial Meeting and the Summit: Ms. Busadee Santipitaks, CEO, MRCS',
-          'Closing remarks: Joint Committee Chair'
+          'Key messages from the International Conference to the Ministerial Meeting and the Summit: Ms. Busadee Santipitaks, CEO, MRCS',
+          'Closing remarks: Host Country'
         ] }
       ] },
-      { room: 'Plenary Hall 2', rows: [
-        { t: '09:30', s: '3B: Youth-led Riverpreneur Challenge: Business Idea Pitch (Shark Tank) · 9:30–11:30' }
-      ] },
       { room: 'Meeting Room 1', rows: [
-        { t: '09:30', s: '3C: From Nexus Thinking to Nexus Action: Solutions for the Mekong' }
+        { t: '09:00', s: 'Youth-led Riverpreneur Challenge: Business Idea Pitch · 9:00–11:00', p: [
+          'Facilitator: Ms. Latdavanh Keodala, Founder of NaturePreneur, Lao PDR'
+        ] }
       ] },
       { room: 'Meeting Room 2', rows: [
-        { t: '09:30', s: '3D: Through the Lens: Youth Stories of the Mekong' }
+        { t: '09:30', s: '3B: Transboundary Fishery Management', p: [
+          'Facilitator: IUCN / FAO'
+        ] }
+      ] },
+      { room: 'Meeting Room 3', rows: [
+        { t: '09:30', s: '3C: From Nexus Thinking to Nexus Action: Solutions for the Mekong', p: [
+          'Facilitator: Mekong Institute (MI)'
+        ] }
+      ] },
+      { room: 'Meeting Room 4', rows: [
+        { t: '09:30', s: '3D: Through the Lens: Youth Stories of the Mekong', p: [
+          'Facilitator: Mr. Bright (CSO youth), New Zealand'
+        ] }
       ] },
       { room: 'Coffee Break Areas', rows: [
         { t: '10:30', s: 'Coffee break' }
@@ -299,12 +340,6 @@
           'Interactive Games',
           'Water Quality in Action: Test, Analyze and Understand'
         ] }
-      ] },
-      { room: 'Room 120 · Side Event', rows: [
-        { t: '12:00', s: 'Sister River Dialogue with other basin organizations (Bilateral meeting)' }
-      ] },
-      { room: 'Room 117 · Side Event', rows: [
-        { t: '12:00', s: 'MOU signing' }
       ] }
     ]
   };
